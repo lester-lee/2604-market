@@ -2,6 +2,7 @@ import db from "#db/client";
 import { faker } from "@faker-js/faker";
 
 import { createUser } from "#db/queries/users";
+import { createOrder } from "#db/queries/orders";
 
 await db.connect();
 await seed();
@@ -14,11 +15,13 @@ async function seed() {
     const randomPassword = faker.internet.password();
     const user = await createUser(randomUsername, randomPassword);
     for (let j = 0; j < 2; j++) {
-      //create order: date, note, user_id
-    }
-    for (let k = 0; k < 7; k++) {
-      //create product: title, description, price
-      //create orders_products entry
+      const randomDate = faker.date.recent({ days: 10 });
+      const randomNote = faker.commerce.productAdjective();
+      const order = await createOrder(randomDate, randomNote, user.id);
+      for (let k = 0; k < 7; k++) {
+        //create product: title, description, price
+        //create orders_products entry
+      }
     }
   }
 }
