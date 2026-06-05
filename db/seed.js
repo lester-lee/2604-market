@@ -4,6 +4,7 @@ import { faker } from "@faker-js/faker";
 import { createUser } from "#db/queries/users";
 import { createOrder } from "#db/queries/orders";
 import { createProduct } from "#db/queries/products";
+import { createLineItem } from "#db/queries/orders_products";
 
 await db.connect();
 await seed();
@@ -28,7 +29,8 @@ async function seed() {
           randomDescription,
           randomPrice,
         );
-        //create orders_products entry
+        const randomQuantity = faker.number.int({ min: 1, max: 8 });
+        await createLineItem(order.id, product.id, randomQuantity);
       }
     }
   }
