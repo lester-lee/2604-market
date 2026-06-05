@@ -5,11 +5,11 @@
     "#*": "./*.js"
   },
   "scripts": {
-    "start": "node --env-file=.env server.js",
-    "dev": "node --watch --env-file=.env server.js",
+    "start": "tsk --env-file=.env server.js",
+    "dev": "tsx --watch --env-file=.env server.js",
     "test": "vitest",
     "db:schema": "psql -d market -f db/schema.sql",
-    "db:seed": "node --env-file=.env db/seed.js",
+    "db:seed": "tsx --env-file=.env db/seed.js",
     "db:reset": "npm run db:schema && npm run db:seed"
   },
   "engines": {
@@ -23,6 +23,11 @@
   },
   "devDependencies": {
     "supertest": "^7.1.0",
-    "vitest": "^3.1.2"
+    "vitest": "^3.1.2",
+    "@types/express": "5.0.5",
+    "@types/node": "22.18.12",
+    "tsx": "4.21.0",
+    "typescript": "5.8.2",
+    "@types/pg": "8.20.0"
   }
 }

@@ -1,5 +1,6 @@
+import type { RequestHandler } from "express";
 /** Checks if the request body contains the required fields */
-export default function requireBody(fields) {
+export default function requireBody(fields: string[]): RequestHandler {
   return (req, res, next) => {
     if (!req.body) return res.status(400).send("Request body is required.");
 
