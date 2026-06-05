@@ -2,7 +2,9 @@ import express from "express";
 const router = express.Router();
 export default router;
 
+import requireUser from "#middleware/requireUser";
 import { getProducts, getProductById } from "#db/queries/products";
+import { getOrdersByProductId } from "#db/queries/orders";
 
 router.get("/", async (req, res) => {
   const products = await getProducts();
@@ -18,4 +20,9 @@ router.param("id", async (req, res, next, id) => {
 
 router.get("/:id", (req, res) => {
   res.send(req.product);
+});
+
+router.get("/:id/orders", requireUser, async (req, res) => {
+  const orders = await getOrdersByProductId(req.product.id, req.user.id);
+  res.send(orders);
 });
