@@ -14,3 +14,13 @@ export async function createProduct(title, description, price) {
   } = await db.query(sql, [title, description, price]);
   return product;
 }
+
+export async function getProducts() {
+  const sql = `
+  SELECT *
+  FROM products
+  `;
+
+  const { rows: products } = await db.query(sql);
+  return products;
+}

@@ -5,12 +5,14 @@ export default app;
 import morgan from "morgan";
 
 import usersRouter from "#api/users";
+import productsRouter from "#api/products";
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("dev"));
 
 app.use("/users", usersRouter);
+app.use("/products", productsRouter);
 
 app.use((err, req, res, next) => {
   console.error(err);
