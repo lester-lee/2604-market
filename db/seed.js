@@ -3,6 +3,7 @@ import { faker } from "@faker-js/faker";
 
 import { createUser } from "#db/queries/users";
 import { createOrder } from "#db/queries/orders";
+import { createProduct } from "#db/queries/products";
 
 await db.connect();
 await seed();
@@ -19,7 +20,14 @@ async function seed() {
       const randomNote = faker.commerce.productAdjective();
       const order = await createOrder(randomDate, randomNote, user.id);
       for (let k = 0; k < 7; k++) {
-        //create product: title, description, price
+        const randomTitle = faker.commerce.productName();
+        const randomDescription = faker.commerce.productDescription();
+        const randomPrice = faker.commerce.price({ min: 3, max: 8000 });
+        const product = await createProduct(
+          randomTitle,
+          randomDescription,
+          randomPrice,
+        );
         //create orders_products entry
       }
     }
