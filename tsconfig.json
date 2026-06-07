@@ -7,6 +7,7 @@
     "esModuleInterop": true,
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "typeRoots": ["./node_modules/@types", "./types"]
   }
 }

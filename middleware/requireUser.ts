@@ -1,5 +1,9 @@
+import type { RequestHandler } from "express";
+
 /** Requires a logged-in user */
-export default async function requireUser(req, res, next) {
+const requireUser: RequestHandler = async (req, res, next) => {
   if (!req.user) return res.status(401).send("Unauthorized");
   next();
-}
+};
+
+export default requireUser;

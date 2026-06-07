@@ -1,8 +1,9 @@
 import { getUserById } from "#db/queries/users";
 import { verifyToken } from "#utils/jwt";
+import type { RequestHandler } from "express";
 
 /** Attaches the user to the request if a valid token is provided */
-export default async function getUserFromToken(req, res, next) {
+const getUserFromToken: RequestHandler = async (req, res, next) => {
   const authorization = req.get("authorization");
   if (!authorization || !authorization.startsWith("Bearer ")) return next();
 
@@ -16,4 +17,6 @@ export default async function getUserFromToken(req, res, next) {
     console.error(e);
     res.status(401).send("Invalid token.");
   }
-}
+};
+
+export default getUserFromToken;
