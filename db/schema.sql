@@ -19,13 +19,13 @@ CREATE TABLE products (
 CREATE TABLE orders (
   id serial PRIMARY KEY,
   date date NOT NULL,
-  note text NOT NULL,
+  note text,
   user_id int NOT NULL REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE orders_products (
   order_id int NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
-  product_id integer NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  product_id int NOT NULL REFERENCES products(id) ON DELETE CASCADE,
   quantity int NOT NULL,
   PRIMARY KEY (order_id, product_id)
 );

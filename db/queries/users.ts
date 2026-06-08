@@ -1,7 +1,12 @@
 import { hash, compare } from "bcrypt-ts";
 import db from "#db/client";
+import { User } from "#types/db";
 
-export async function createUser(username: string, password: string) {
+/** Add a new user to the users table */
+export async function createUser(
+  username: string,
+  password: string,
+): Promise<User> {
   const sql = `
   INSERT INTO users
     (username, password)
@@ -16,10 +21,11 @@ export async function createUser(username: string, password: string) {
   return user;
 }
 
+/** @return the user if the correct username and password are provied, otherwies null */
 export async function getUserByUsernameAndPassword(
   username: string,
   password: string,
-) {
+): Promise<User | null> {
   const sql = `
   SELECT *
   FROM users
@@ -36,7 +42,8 @@ export async function getUserByUsernameAndPassword(
   return user;
 }
 
-export async function getUserById(id: number) {
+/** @return the user for the given ID */
+export async function getUserById(id: number): Promise<User | undefined> {
   const sql = `
   SELECT *
   FROM users
