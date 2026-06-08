@@ -16,7 +16,7 @@ export async function createUser(username: string, password: string) {
   return user;
 }
 
-export async function getUserByEmailAndPassword(
+export async function getUserByUsernameAndPassword(
   username: string,
   password: string,
 ) {
