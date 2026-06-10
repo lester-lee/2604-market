@@ -14,10 +14,17 @@ interface Product {
   description: string;
   price: number;
 }
+interface Order {
+  id: number;
+  date: string | Date;
+  note: string | null;
+  user_id: number;
+}
 
 declare namespace Express {
   export interface Request {
     user?: User;
     product?: Product;
+    order?: Order;
   }
 }
