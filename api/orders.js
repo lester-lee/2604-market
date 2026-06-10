@@ -11,6 +11,7 @@ import {
   getOrdersByUserId,
 } from "#db/queries/orders";
 import { createLineItem } from "#db/queries/orders_products";
+import { getProductById } from "#db/queries/products";
 
 router.use(requireUser);
 
@@ -36,3 +37,16 @@ router.get("/:id", (req, res) => {
   if (req.user.id !== req.order.user_id) res.status(403).send("Forbidden");
   res.send(req.order);
 });
+
+router.post(
+  "/:id/products",
+  requireBody(["productId", "quantity"]),
+  async (req, res) => {
+    const { productId, quantity } = req.body;
+    const product = await getProductById(productId);
+    if (!product) return res.status(400).send("Product not found");
+
+    const newLineItem = await createLineItem(req.order.id, productId, quantity);
+    res.status(201).send(newLineItem);
+  },
+);

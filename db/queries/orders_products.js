@@ -9,10 +9,8 @@ export async function createLineItem(orderId, productId, quantity) {
     RETURNING *
     `;
 
-  const { rows: lineItem } = await db.query(sql, [
-    orderId,
-    productId,
-    quantity,
-  ]);
+  const {
+    rows: [lineItem],
+  } = await db.query(sql, [orderId, productId, quantity]);
   return lineItem;
 }
