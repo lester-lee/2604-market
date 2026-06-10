@@ -14,7 +14,7 @@ export interface Product {
 export interface Order {
   id: number;
   date: string | Date;
-  note?: string;
+  note: string | null;
   user_id: number;
 }
 

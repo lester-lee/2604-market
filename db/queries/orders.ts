@@ -15,7 +15,37 @@ export async function createOrder(
   RETURNING *
   `;
   const {
-    rows: [product],
+    rows: [order],
   } = await db.query(sql, [date, note, userId]);
-  return product;
+  return order;
+}
+
+/** @return list of all orders with the userId */
+export async function getOrdersByUserId(
+  userId: number | string,
+): Promise<Order[]> {
+  const sql = `
+  SELECT *
+  FROM orders
+  WHERE
+    user_id = $1
+  `;
+  const { rows: orders } = await db.query(sql, [userId]);
+  return orders;
+}
+
+/** @return order with the given id */
+export async function getOrderById(
+  id: number | string,
+): Promise<Order | undefined> {
+  const sql = `
+  SELECT *
+  FROM orders
+  WHERE
+    id = $1
+  `;
+  const {
+    rows: [order],
+  } = await db.query(sql, [id]);
+  return order;
 }
