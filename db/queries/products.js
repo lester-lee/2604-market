@@ -36,3 +36,17 @@ export async function getProductById(id) {
   } = await db.query(sql, [id]);
   return product;
 }
+
+export async function getProductsByOrderId(orderId) {
+  const sql = `
+  SELECT products.*
+  FROM 
+    products
+    JOIN orders_products ON orders_products.product_id = products.id
+    JOIN orders ON orders.id = orders_products.order_id
+  WHERE orders.id = $1
+  `;
+
+  const { rows: orderProducts } = await db.query(sql, [orderId]);
+  return orderProducts;
+}

@@ -11,7 +11,7 @@ import {
   getOrdersByUserId,
 } from "#db/queries/orders";
 import { createLineItem } from "#db/queries/orders_products";
-import { getProductById } from "#db/queries/products";
+import { getProductById, getProductsByOrderId } from "#db/queries/products";
 
 router.use(requireUser);
 
@@ -50,3 +50,13 @@ router.post(
     res.status(201).send(newLineItem);
   },
 );
+
+router.get("/:id/products", async (req, res) => {
+  const products = await getProductsByOrderId(req.order.id);
+  res.send(products);
+});
+
+//🔒 GET /orders/:id/products
+//sends 404 if the order does not exist
+//sends 403 if the logged-in user is not the user who made the order
+//sends the array of products in the order
