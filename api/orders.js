@@ -7,7 +7,6 @@ import requireUser from "#middleware/requireUser";
 import {
   createOrder,
   getOrderById,
-  getOrdersByProductId,
   getOrdersByUserId,
 } from "#db/queries/orders";
 import { createLineItem } from "#db/queries/orders_products";
@@ -34,7 +33,8 @@ router.param("id", async (req, res, next, id) => {
 });
 
 router.get("/:id", (req, res) => {
-  if (req.user.id !== req.order.user_id) res.status(403).send("Forbidden");
+  if (req.user.id !== req.order.user_id)
+    return res.status(403).send("Forbidden");
   res.send(req.order);
 });
 
@@ -55,8 +55,3 @@ router.get("/:id/products", async (req, res) => {
   const products = await getProductsByOrderId(req.order.id);
   res.send(products);
 });
-
-//🔒 GET /orders/:id/products
-//sends 404 if the order does not exist
-//sends 403 if the logged-in user is not the user who made the order
-//sends the array of products in the order
