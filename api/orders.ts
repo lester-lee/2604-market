@@ -9,7 +9,10 @@ import {
   getOrdersByUserId,
 } from "#db/queries/orders";
 import { createOrderProduct } from "#db/queries/orders_products";
-import { getProductById } from "#db/queries/products";
+import {
+  getProductById,
+  getProductsByUserIdAndOrderId,
+} from "#db/queries/products";
 import requireBody from "#middleware/requireBody";
 
 router.use(requireUser);
@@ -48,7 +51,6 @@ router.post(
   requireBody(["productId", "quantity"]),
   async (req, res) => {
     const { productId, quantity } = req.body;
-    // TODO: sends 400 if the productId references a product that does not exist
     const product = await getProductById(productId);
     if (!product)
       return res
@@ -63,3 +65,12 @@ router.post(
     res.status(201).send(orderProduct);
   },
 );
+
+// get list of products in the order
+router.get("/:id/products", async (req, res) => {
+  const products = await getProductsByUserIdAndOrderId(
+    req.user!.id,
+    req.order!.id,
+  );
+  res.send(products);
+});

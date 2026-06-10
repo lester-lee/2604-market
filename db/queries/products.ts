@@ -45,3 +45,22 @@ export async function getProductById(
   } = await db.query(sql, [id]);
   return product;
 }
+
+/** @return list of all products in an order */
+export async function getProductsByUserIdAndOrderId(
+  userId: number | string,
+  orderId: number | string,
+): Promise<Product[]> {
+  const sql = `
+  SELECT products.*
+  FROM 
+    products
+    JOIN orders_products ON products.id = orders_products.product_id
+    JOIN orders ON orders.id = orders_products.order_id
+  WHERE
+    orders.user_id = $1
+    AND orders.id = $2
+  `;
+  const { rows: products } = await db.query(sql, [userId, orderId]);
+  return products;
+}
