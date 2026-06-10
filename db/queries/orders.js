@@ -39,3 +39,16 @@ export async function getOrdersByUserId(userId) {
   const { rows: orders } = await db.query(sql, [userId]);
   return orders;
 }
+
+export async function getOrderById(orderId) {
+  const sql = `
+  SELECT *
+  FROM orders
+  WHERE id = $1
+  `;
+
+  const {
+    rows: [order],
+  } = await db.query(sql, [orderId]);
+  return order;
+}

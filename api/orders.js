@@ -6,6 +6,7 @@ import requireBody from "#middleware/requireBody";
 import requireUser from "#middleware/requireUser";
 import {
   createOrder,
+  getOrderById,
   getOrdersByProductId,
   getOrdersByUserId,
 } from "#db/queries/orders";
@@ -22,4 +23,16 @@ router.post("/", requireBody(["date"]), async (req, res) => {
 router.get("/", async (req, res) => {
   const orders = await getOrdersByUserId(req.user.id);
   res.send(orders);
+});
+
+router.param("id", async (req, res, next, id) => {
+  const order = await getOrderById(id);
+  if (!order) return res.status(404).send("Order not found.");
+  req.order = order;
+  next();
+});
+
+router.get("/:id", (req, res) => {
+  if (req.user.id !== req.order.user_id) res.status(403).send("Forbidden");
+  res.send(req.order);
 });
