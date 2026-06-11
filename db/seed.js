@@ -12,11 +12,7 @@ console.log("🌱 Database seeded.");
 async function seed() {
   // Create the 10 products
   for (let i = 1; i <= 10; i++) {
-    await createProduct(
-      "Product " + i,
-      "Description for product " + i,
-      i * 9.99,
-    );
+    await createProduct("Product " + i, "Description for product " + i, i * 10);
   }
   // Create 1 user with at least 5 distinct products
   const user = await createUser("user", "password");
