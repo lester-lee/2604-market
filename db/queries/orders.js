@@ -1,7 +1,7 @@
 import db from "#db/client";
 
 //Creates a new row of orders in the database with the date, note, and user ID.
-export async function createOrders(date, note, userId) {
+export async function createOrder(date, note, userId) {
   const sql = `
   INSERT INTO orders
     (date, note, user_id)
@@ -26,7 +26,7 @@ export async function getOrdersByUserId(id) {
   return orders;
 }
 
-//Looks up an order using it's ID
+//Looks up an order using its ID
 export async function getOrderById(id) {
   const sql = `
   SELECT *
@@ -39,12 +39,11 @@ export async function getOrderById(id) {
   return order;
 }
 
-//Finds all the orders that contain a specific product using the product's ID
+//Finds all the orders that contain a specific product using the product's ID.
 export async function getOrdersByProductId(id) {
   const sql = `
   SELECT orders.*
-  FROM
-    orders
+  FROM orders
     JOIN orders_products ON orders.id = orders_products.order_id
   WHERE orders_products.product_id = $1
   `;
